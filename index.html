@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#ffb6c1, #ffe4e1);
+      font-family: 'Comic Sans MS', Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 320px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 15px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 8px;
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      color: black;
+      position: absolute;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin: 10px 0;
+    }
+
+    .next {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>You care for me, protect me, and still tease me 😌💗</p>
+
+  <button onclick="yes()">Yes 💘</button>
+  <button id="no" onmouseover="moveNo()">No 🙄</button>
+</div>
+
+<script>
+let moveCount = 0;
+let giftCount = 0;
+
+function moveNo() {
+  moveCount++;
+  if (moveCount > 6) {
+    document.getElementById("no").style.display = "none";
+    return;
+  }
+  let x = Math.random() * 200;
+  let y = Math.random() * 200;
+  document.getElementById("no").style.left = x + "px";
+  document.getElementById("no").style.top = y + "px";
+}
+
+function yes() {
+  document.getElementById("content").innerHTML = `
+    <h1>You chose YES 🥹❤️</h1>
+    <p>Now choose your gifts 🎁</p>
+    <button onclick="gift1()">🌹 Gift One</button><br>
+    <button onclick="gift2()">💌 Gift Two</button><br>
+    <button onclick="gift3()">🍬 Gift Three</button>
+  `;
+}
+
+function gift1() {
+  giftCount++;
+  document.getElementById("content").innerHTML = `
+    <h1>For You 🌹</h1>
+    <img src="rose.png">
+    <p>
+      You care about me in ways I never even asked for.<br>
+      You protect me, understand me, and still tease me like it’s your full-time job 😏<br><br>
+      I feel safe with you. Loved by you. Annoyed by you — but in the best way ❤️
+    </p>
+    <button onclick="back()">Back 🎁</button>
+  `;
+}
+
+function gift2() {
+  giftCount++;
+  document.getElementById("content").innerHTML = `
+    <h1>A Letter For You 💌</h1>
+    <img src="envelope.png" ondblclick="openLetter()">
+    <p>(Double tap the envelope 👆)</p>
+  `;
+}
+
+function openLetter() {
+  document.getElementById("content").innerHTML = `
+    <h1>My Love 💖</h1>
+    <p>
+      Loving you feels easy, natural, and right.<br>
+      You make me smile without trying.<br>
+      You calm me without knowing.<br><br>
+      And yes… I still enjoy teasing you because you look cutest when you act tough 😌
+    </p>
+    <button onclick="back()">Back 🎁</button>
+  `;
+}
+
+function gift3() {
+  giftCount++;
+  document.getElementById("content").innerHTML = `
+    <h1>All For You 🍬</h1>
+    <img src="sweets.png">
+    <p>
+      All the sweetness in the world,<br>
+      but still not sweeter than you 😘<br>
+      Every bite says: this is ALL yours 💕
+    </p>
+    <button onclick="back()">Back 🎁</button>
+  `;
+}
+
+function back() {
+  if (giftCount >= 3) {
+    final();
+  } else {
+    yes();
+  }
+}
+
+function final() {
+  document.getElementById("content").innerHTML = `
+    <h1>One Last Thing 💞</h1>
+    <p>Click next… then scan or tap 💖</p>
+    <button class="next" onclick="qr()">Next ➜</button>
+  `;
+}
+
+function qr() {
+  document.getElementById("content").innerHTML = `
+    <h1>Us 🥰</h1>
+    <p>Tap the QR to see our moments ❤️</p>
+    <a href="https://drive.google.com/file/d/1WIAKYtpnbX76aGEvb00cZe4rKRbzNpA7/view?usp=drivesdk" target="_blank">
+      <img src="QR.png">
+    </a>
+  `;
+}
+</script>
+
+</body>
+</html>
